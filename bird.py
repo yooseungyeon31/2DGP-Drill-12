@@ -3,13 +3,16 @@ import game_world
 import random
 import game_framework
 
+
+FRAMES_PER_ACTION = 5  # 새 애니메이션 프레임 수
+TIME_PER_ACTION = 0.1  # 새 날개 프레임 시간
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+
 class Bird:
     image = None
     birds_list = []
 
-    PIXEL_PER_METER = (10.0 / 0.3) # 10 pixel 30 cm
-
-
+    PIXEL_PER_METER = (10.0 / 0.3)  # 10 pixel 30 cm
 
     def __init__(self):
         if Bird.image == None:
@@ -41,7 +44,7 @@ class Bird:
 
 
     def update(self):
-        self.frame = (self.frame + 10 * game_framework.frame_time) % 15
+        self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
 
         self.x += self.dir * self.speed_pps * game_framework.frame_time
 
