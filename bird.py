@@ -10,8 +10,8 @@ class Bird:
     def __init__(self):
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
-        self.x= random.randint(300, 1300)
-        self.y= random.randint(400, 550)
+        self.x= random.randint(400, 1300)
+        self.y= random.randint(350, 550)
         self.frame = 0
         self.face_dir = 1
         self.dir = 1
