@@ -12,6 +12,7 @@ class Bird:
         self.frame = 0
         self.face_dir = 1
         self.dir = 1
+        self.speed = 200
 
     def draw(self):
         frame_width = 183
@@ -19,7 +20,22 @@ class Bird:
 
         frame_x = int(self.frame % 5) * frame_width
         frame_y = (2 - int(self.frame // 5)) * frame_height
-        self.image.clip_draw(frame_x, frame_y, frame_width, frame_height, self.x, self.y)
+
+        if self.face_dir == 1: #오른쪽일때
+            self.image.clip_draw(frame_x, frame_y, frame_width, frame_height, self.x, self.y)
+        else:
+            self.image.clip_composite_draw(frame_x, frame_y, frame_width, frame_height, 0, 'h',self.x, self.y, frame_width, frame_height)
+
 
     def update(self):
-        self.frame = (self.frame + 1) % 15
+        self.frame = (self.frame + 10 * game_framework.frame_time) % 15
+
+        self.x += self.dir * self.speed * game_framework.frame_time
+
+        #경계
+        if self.x > 1600 - 100:
+            self.dir = -1
+            self.face_dir = -1
+        elif self.x < 100:
+            self.dir = 1
+            self.face_dir = 1
