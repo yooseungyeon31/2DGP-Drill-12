@@ -5,6 +5,7 @@ import game_framework
 
 class Bird:
     image = None
+    birds_list = []
 
     def __init__(self):
         if Bird.image == None:
@@ -15,6 +16,7 @@ class Bird:
         self.face_dir = 1
         self.dir = 1
         self.speed = 200
+        Bird.birds_list.append(self)
 
     def draw(self):
         frame_width = 183
@@ -35,13 +37,13 @@ class Bird:
         self.x += self.dir * self.speed * game_framework.frame_time
 
         #경계
-        if self.x > 1600 - 100:
-            self.dir = -1
-            self.face_dir = -1
-
-
+        if self.x > 1500:
+            for b in Bird.birds_list:
+                b.dir = -1
+                b.face_dir = -1
         elif self.x < 100:
-            self.dir = 1
-            self.face_dir = 1
+            for b in Bird.birds_list:
+                b.dir = 1
+                b.face_dir = 1
 
 
