@@ -1,5 +1,6 @@
 from pico2d import *
 import game_world
+import random
 import game_framework
 
 class Bird:
@@ -8,7 +9,8 @@ class Bird:
     def __init__(self):
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
-        self.x, self.y = 800, 500
+        self.x= random.randint(300, 1300)
+        self.y= random.randint(400, 550)
         self.frame = 0
         self.face_dir = 1
         self.dir = 1
@@ -36,6 +38,10 @@ class Bird:
         if self.x > 1600 - 100:
             self.dir = -1
             self.face_dir = -1
+
+
         elif self.x < 100:
             self.dir = 1
             self.face_dir = 1
+
+
