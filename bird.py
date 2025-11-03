@@ -17,12 +17,12 @@ class Bird:
     def __init__(self):
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
-        self.x= random.randint(400, 1300)
-        self.y= random.randint(350, 550)
+        self.x= random.randint(500, 1300)
+        self.y= random.randint(400, 550)
         self.frame = 0
         self.face_dir = 1
         self.dir = 1
-        self.speed_mps =random.uniform(12,16)
+        self.speed_mps = random.uniform(12, 16)
         self.speed_pps = self.speed_mps * Bird.PIXEL_PER_METER
         self.width = 60
         self.height = 55
